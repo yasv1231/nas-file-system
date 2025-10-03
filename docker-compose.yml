@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  nas-app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - SECRET_KEY=your-super-secret-key-change-this
+      - DATABASE_URL=sqlite:///data/nas_system.db
+      - UPLOAD_FOLDER=/app/uploads
+    restart: unless-stopped
+    container_name: nas-system
